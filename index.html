@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Rosita 💗</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --rosa:#ff6f91; --rosa2:#d94b74; --vino:#6d2942;
+  --crema:#fff8f5; --dorado:#e6b35d; --blanco:#ffffff;
+}
+body{
+  min-height:100vh;
+  font-family:"Segoe UI",system-ui,sans-serif;
+  background:linear-gradient(135deg,#ffdbe7,#fff5ed 48%,#f9d3df);
+  color:var(--vino);
+  overflow-x:hidden;
+}
+.fondo{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.particula{
+  position:absolute;bottom:-40px;opacity:.65;
+  animation:subir linear forwards;
+}
+@keyframes subir{
+  from{transform:translateY(0) rotate(0);opacity:0}
+  12%{opacity:.7}
+  to{transform:translateY(-115vh) rotate(360deg);opacity:0}
+}
+.app{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  position:relative;
+  z-index:2;
+}
+.card{
+  width:min(100%,460px);
+  background:rgba(255,255,255,.75);
+  backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 25px 80px rgba(120,45,74,.22);
+  border-radius:30px;
+  padding:28px 22px;
+  text-align:center;
+  animation:entrada .8s ease both;
+}
+@keyframes entrada{
+  from{opacity:0;transform:translateY(20px) scale(.97)}
+  to{opacity:1;transform:none}
+}
+.oculto{display:none}
+.fade{animation:fade .6s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.badge{
+  display:inline-block;
+  background:#fff;
+  border:1px solid #f5c6d5;
+  padding:7px 12px;
+  border-radius:999px;
+  font-size:.82rem;
+  margin-bottom:18px;
+}
+h1{font-size:2.6rem;line-height:1.05;margin-bottom:12px}
+h2{font-size:1.8rem;margin-bottom:12px}
+p{line-height:1.65}
+.emojiGrande{font-size:64px;display:block;margin-bottom:8px;animation:flotar 3s ease-in-out infinite}
+@keyframes flotar{50%{transform:translateY(-8px) rotate(4deg)}}
+
+.btn{
+  border:0;
+  border-radius:999px;
+  padding:14px 20px;
+  font-size:1rem;
+  font-weight:700;
+  cursor:pointer;
+  margin-top:18px;
+  background:linear-gradient(135deg,var(--rosa),var(--rosa2));
+  color:#fff;
+  box-shadow:0 12px 25px rgba(217,75,116,.32);
+  transition:.2s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn.sec{
+  background:#fff;
+  color:var(--rosa2);
+  border:1px solid #f3b8c9;
+  box-shadow:none;
+}
+.sobre{
+  width:240px;height:150px;margin:25px auto 10px;
+  position:relative;
+  background:#f8a9bd;
+  border-radius:10px;
+  box-shadow:0 14px 30px rgba(130,40,75,.15);
+  cursor:pointer;
+}
+.sobre:before,.sobre:after{
+  content:"";position:absolute;inset:auto;
+  width:0;height:0;
+}
+.sobre:before{
+  left:0;top:0;border-left:120px solid transparent;
+  border-right:120px solid transparent;
+  border-top:78px solid #ffbed0;
+}
+.sobre:after{
+  left:0;bottom:0;border-left:120px solid transparent;
+  border-right:120px solid transparent;
+  border-bottom:78px solid #ef8fab;
+}
+.corazonSobre{
+  position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);
+  z-index:4;font-size:34px;animation:latido 1.1s infinite;
+}
+@keyframes latido{50%{transform:translate(-50%,-50%) scale(1.18)}}
+
+.opciones{display:grid;gap:12px;margin-top:18px}
+.opcion{
+  padding:14px;border-radius:18px;background:#fff;
+  border:1px solid #f2c3d1;cursor:pointer;
+  transition:.2s;text-align:left;
+}
+.opcion:hover{transform:scale(1.02);background:#fff7fa}
+.reaccion{
+  margin-top:16px;padding:14px;border-radius:18px;
+  background:#fff4f7;display:none;
+}
+.recuerdos{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:12px;margin-top:18px;
+}
+.recuerdo{
+  min-height:100px;padding:14px;
+  border-radius:20px;background:#fff;border:1px solid #f4ccd8;
+  cursor:pointer;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;gap:8px;
+}
+.recuerdo span{font-size:30px}
+.panel{
+  margin-top:16px;padding:18px;border-radius:22px;
+  background:#fff;display:none;text-align:left;line-height:1.65;
+}
+.secreto{
+  margin-top:20px;padding:18px;border-radius:22px;
+  border:2px dashed #eeb4c6;background:#fff9fb;
+}
+.codigo{
+  display:flex;gap:8px;justify-content:center;margin-top:12px
+}
+.codigo input{
+  width:48px;height:48px;text-align:center;font-size:1.4rem;
+  border-radius:12px;border:1px solid #efb9c9;outline:none;
+}
+.final{
+  font-size:1.05rem;line-height:1.75;text-align:left;
+  background:#fff;padding:20px;border-radius:22px;margin-top:18px;
+}
+.firma{text-align:center;margin-top:20px;font-weight:700}
+.mini{font-size:.82rem;opacity:.65;margin-top:14px}
+.sorpresa-final{
+  display:none;
+  margin-top:22px;
+  padding:22px 18px;
+  border-radius:24px;
+  background:linear-gradient(135deg,#fff7fa,#fff1f5);
+  border:1px solid #f1bfd0;
+  box-shadow:0 15px 35px rgba(151,52,89,.14);
+  animation:granFinal .8s ease both;
+}
+.sorpresa-final.visible{display:block}
+.sorpresa-final p{line-height:1.75;margin-top:10px}
+.regalo{font-size:56px;animation:rebote 1s ease infinite alternate}
+.frase-final{
+  margin-top:16px;
+  padding:14px;
+  border-radius:18px;
+  background:#fff;
+  font-weight:700;
+  line-height:1.6;
+}
+.abrazo{font-size:42px;margin-top:16px;animation:latido2 1.1s infinite}
+@keyframes granFinal{
+  from{opacity:0;transform:scale(.86) translateY(18px)}
+  to{opacity:1;transform:scale(1) translateY(0)}
+}
+@keyframes rebote{
+  from{transform:translateY(0) rotate(-4deg)}
+  to{transform:translateY(-8px) rotate(4deg)}
+}
+@keyframes latido2{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.12)}
+}
+.progreso{display:flex;gap:6px;justify-content:center;margin:10px 0 20px}
+.punto{width:9px;height:9px;border-radius:50%;background:#efd3dc}
+.punto.activo{background:var(--rosa)}
+</style>
+</head>
+<body>
+<div class="fondo" id="fondo"></div>
+
+<div class="app">
+  <main class="card">
+
+    <section id="pantalla1" class="fade">
+      <div class="badge">Una sorpresa pequeñita, pero hecha con mucho cariño ✨</div>
+      <span class="emojiGrande">🌹</span>
+      <h1>Para Mi Rosita</h1>
+      <p>No es solo una tarjeta. Es un pequeño recorrido para recordarte lo especial que eres.</p>
+
+      <div class="sobre" onclick="ir(2)">
+        <div class="corazonSobre">💗</div>
+      </div>
+      <p class="mini">Toca el sobre para abrirlo</p>
+    </section>
+
+    <section id="pantalla2" class="oculto">
+      <div class="progreso">
+        <span class="punto activo"></span><span class="punto"></span>
+        <span class="punto"></span><span class="punto"></span>
+      </div>
+      <h2>Primera pregunta 🌸</h2>
+      <p>¿Qué crees que hace especial una amistad?</p>
+      <div class="opciones">
+        <button class="opcion" onclick="respuesta('Las risas ayudan… pero lo más lindo es poder reirme contigo 💗')">😂 Reírse hasta por cosas tontas</button>
+        <button class="opcion" onclick="respuesta('Exactamente. Estar presente vale muchísimo 🌷')">🤝 Estar cuando se necesita</button>
+        <button class="opcion" onclick="respuesta('Sí. Las mejores amistades tienen un poquito de todo ✨')">💬 Poder hablar de cualquier cosa</button>
+        <button class="opcion" onclick="respuesta('Esa era la trampa: todas son correctas y es lo que fortalece nuestra amistad 😄💗')">🌟 Todas las anteriores</button>
+      </div>
+      <div class="reaccion" id="reaccion"></div>
+      <button class="btn" id="btnSiguiente" style="display:none" onclick="ir(3)">Seguir descubriendo 💌</button>
+    </section>
+
+    <section id="pantalla3" class="oculto">
+      <div class="progreso">
+        <span class="punto activo"></span><span class="punto activo"></span>
+        <span class="punto"></span><span class="punto"></span>
+      </div>
+      <h2>Cuatro pequeñas cosas 💕</h2>
+      <p>Toca cada una para descubrir lo que guarda.</p>
+
+      <div class="recuerdos">
+        <div class="recuerdo" onclick="mostrarPanel('risa')"><span>😂</span>Risas</div>
+        <div class="recuerdo" onclick="mostrarPanel('apoyo')"><span>🤗</span>Apoyo</div>
+        <div class="recuerdo" onclick="mostrarPanel('momentos')"><span>🌷</span>Momentos</div>
+        <div class="recuerdo" onclick="mostrarPanel('amistad')"><span>💗</span>Amistad</div>
+      </div>
+
+      <div class="panel" id="panel"></div>
+      <button class="btn" onclick="ir(4)">Tengo otra sorpresa ✨</button>
+    </section>
+
+    <section id="pantalla4" class="oculto">
+      <div class="progreso">
+        <span class="punto activo"></span><span class="punto activo"></span>
+        <span class="punto activo"></span><span class="punto"></span>
+      </div>
+      <h2>Mensaje secreto 🔐</h2>
+      <p>Para abrirlo, escribe el número de letras que tiene tu nombre:</p>
+
+      <div class="secreto">
+        <input id="clave" inputmode="numeric" maxlength="1"
+          style="width:70px;height:52px;text-align:center;font-size:1.5rem;border-radius:14px;border:1px solid #efb9c9">
+        <br>
+        <button class="btn" onclick="verificar()">Abrir mensaje secreto</button>
+        <p id="error" class="mini"></p>
+      </div>
+    </section>
+
+    <section id="pantalla5" class="oculto">
+      <div class="progreso">
+        <span class="punto activo"></span><span class="punto activo"></span>
+        <span class="punto activo"></span><span class="punto activo"></span>
+      </div>
+      <span class="emojiGrande">💖</span>
+      <h2>Y esto era lo que quería decirte…</h2>
+
+      <div class="final">
+        <p><strong>Rosita Amiga de mi Corazón,</strong></p>
+        <p style="margin-top:12px">
+          gracias por tu amistad, por las conversaciones, las risas,
+          los momentos sencillos y por esa forma tuya de hacer que las cosas
+          tengan un poquito más de luz, por siempre estar presente y cuidarnos con tanto amor.
+        </p>
+        <p style="margin-top:12px">
+          Espero que nunca olvides lo valiosa que eres y que siempre tengas
+          personas capaces de recordártelo cuando tú misma lo olvides.
+        </p>
+        <p style="margin-top:12px">
+          Porque algunas personas llegan como una coincidencia…
+          y terminan convirtiéndose en un pedacito importante de nuestra historia.
+          Te deseo que en este nuevo año que llega, se cumplan todos tus anhelos, que sigas brillando
+          con esa luz que irradias llena de bondad y amor del puro y bueno.
+        </p>
+        <p style="margin-top:12px">
+          <strong>Feliz Cumpleaños amiga hermosa te mereces todo lo bueno. 🌷</strong>
+        </p>
+
+        <div class="firma">
+          💗Con muchísimo cariño de<br>
+          Tu amiga lokilla y sus bendiciones.
+          Te Adoramos muchísimo💗.
+          😽 16 de agosto 2026 🐶.
+        </div>
+      </div>
+
+      <button class="btn" id="btnFinal" onclick="celebrar()">Presiona para una última sorpresa 🎉</button>
+
+      <div id="sorpresaFinal" class="sorpresa-final">
+        <div class="regalo">🎁</div>
+        <h2>Una última cosita, Rosita… 💗</h2>
+        <p>
+          Si alguna vez dudas de lo importante que eres, vuelve a esta tarjeta
+          y recuerda que hay una amiga que te quiere muchísimo,
+          que agradece tenerte en su vida y que desea verte siempre sonreír.
+        </p>
+        <div class="frase-final">
+          🌷 “Las amistades bonitas hacen que la vida se sienta un poquito más hogar.” 🌷
+        </div>
+        <div class="abrazo">🫂💞</div>
+      </div>
+
+      <p class="mini">Puedes volver a leerla cada vez que quieras.</p>
+    </section>
+
+  </main>
+</div>
+
+<script>
+function ir(n){
+  for(let i=1;i<=5;i++){
+    document.getElementById("pantalla"+i).classList.add("oculto");
+  }
+  const p=document.getElementById("pantalla"+n);
+  p.classList.remove("oculto");
+  p.classList.add("fade");
+  window.scrollTo({top:0,behavior:"smooth"});
+  particulas(15);
+}
+
+function respuesta(texto){
+  const r=document.getElementById("reaccion");
+  r.style.display="block";
+  r.textContent=texto;
+  document.getElementById("btnSiguiente").style.display="inline-block";
+}
+
+function mostrarPanel(tipo){
+  const textos={
+    risa:"Hay risas que uno olvida… y otras que quedan asociadas para siempre a una persona. Gracias por muchas de esas risas. 😂",
+    apoyo:"Una amistad no se mide solo cuando todo está bien, sino también en la tranquilidad de saber que alguien está ahí. 🤗",
+    momentos:"Los momentos más simples suelen terminar siendo los recuerdos más lindos. 🌷",
+    amistad:"Tu amistad es una de esas cosas que merece cuidarse, valorarse y agradecerse. 💗"
+  };
+  const p=document.getElementById("panel");
+  p.innerHTML=textos[tipo];
+  p.style.display="block";
+}
+
+function verificar(){
+  const valor=document.getElementById("clave").value.trim();
+  const error=document.getElementById("error");
+  if(valor==="6"){
+    error.textContent="¡Correcto! 💗";
+    particulas(35);
+    setTimeout(()=>ir(5),700);
+  }else{
+    error.textContent="Pista: R-O-S-I-T-A 🌸";
+  }
+}
+
+function crearParticula(extra=false){
+  const fondo=document.getElementById("fondo");
+  const e=document.createElement("span");
+  const lista=extra?["💗","💖","🌸","🌷","✨","💕","🌹"]:["🌸","✨","💗"];
+  e.className="particula";
+  e.textContent=lista[Math.floor(Math.random()*lista.length)];
+  e.style.left=Math.random()*100+"vw";
+  e.style.fontSize=(14+Math.random()*(extra?22:12))+"px";
+  e.style.animationDuration=(5+Math.random()*5)+"s";
+  fondo.appendChild(e);
+  setTimeout(()=>e.remove(),10500);
+}
+
+function particulas(cantidad){
+  for(let i=0;i<cantidad;i++){
+    setTimeout(()=>crearParticula(true),i*70);
+  }
+}
+
+function celebrar(){
+  particulas(90);
+
+  const sorpresa = document.getElementById("sorpresaFinal");
+  const boton = document.getElementById("btnFinal");
+
+  sorpresa.classList.add("visible");
+  boton.textContent = "💗 Sorpresa descubierta 💗";
+  boton.disabled = true;
+  boton.style.opacity = ".75";
+  boton.style.cursor = "default";
+
+  setTimeout(() => {
+    sorpresa.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, 300);
+}
+
+setInterval(()=>crearParticula(false),1100);
+</script>
+</body>
+</html>
